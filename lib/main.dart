@@ -10,10 +10,12 @@ import 'package:uber_users_app/authentication/register_screen.dart';
 import 'package:uber_users_app/global/global_var.dart';
 import 'package:uber_users_app/pages/blocked_screen.dart';
 import 'package:uber_users_app/pages/home_page.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 late Size mq;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   Stripe.publishableKey = stripePublishedKey;
   await Firebase.initializeApp();
   await Permission.locationWhenInUse.isDenied.then((valueOfPermission) {
